@@ -1,0 +1,14 @@
+services:
+  meu-nginx:
+    image: nginx:latest
+    container_name: meu-nginx
+    ports:
+      - "8081:80"
+    restart: always
+
+  meu-apache:
+    image: httpd:latest
+    container_name: meu-apache
+    ports:
+      - "8082:80"
+    restart: always
