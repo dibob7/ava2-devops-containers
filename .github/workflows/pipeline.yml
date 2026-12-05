@@ -1,0 +1,29 @@
+name: Pipeline DevOps - Subir e Testar Containers
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  deploy-e-teste:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: 2. Subir os 2 contêineres com Docker Compose
+        run: docker compose up -d
+
+      - name: 3. Verificar se os contêineres estão ativos
+        run: docker ps
+
+      - name: 4. Testar resposta HTTP do Nginx e do Apache
+        run: |
+          sleep 3
+          curl -I http://localhost:8081
+          curl -I http://localhost:8082
+
+      - name: 5. Encerrar contêineres ao final do teste
+        run: docker compose down
